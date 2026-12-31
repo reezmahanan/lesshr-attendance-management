@@ -8,6 +8,7 @@ import { resolve } from 'node:path';
 import { AuthModule } from './auth/auth.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { AttendanceModule } from './attendance/attendance.module';
 import { EmployeesModule } from './employees/employees.module';
 
 @Module({
@@ -39,6 +40,7 @@ import { EmployeesModule } from './employees/employees.module';
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 30 }]),
     AuthModule,
     EmployeesModule,
+    AttendanceModule,
   ],
   controllers: [AppController],
   providers: [AppService],
