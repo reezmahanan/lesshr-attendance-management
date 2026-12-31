@@ -1,17 +1,24 @@
-import { setServers } from 'node:dns';
 import { NestFactory } from '@nestjs/core';
+import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
+import { configureDnsFromEnvironment } from './configure-dns';
 
 async function bootstrap() {
-  const dnsServers = process.env.DNS_SERVERS?.split(',')
-    .map((server) => server.trim())
-    .filter(Boolean);
-
-  if (dnsServers?.length) {
-    setServers(dnsServers);
-  }
-
+  configureDnsFromEnvironment();
   const app = await NestFactory.create(AppModule);
+
+  app.useGlobalPipes(
+    new ValidationPipe({
+      transform: true,
+      whitelist: true,
+      forbidNonWhitelisted: true,
+    }),
+  );
+  app.enableCors({
+    origin: process.env.FRONTEND_ORIGIN ?? 'http://localhost:3000',
+    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  });
 
   await app.listen(process.env.PORT ?? 3000);
 }

@@ -1,8 +1,9 @@
 import { Controller, Get } from '@nestjs/common';
+import { Public } from '@nestjs/authentication';
 
 @Controller()
+@Public()
 export class AppController {
-
   @Get()
   getHome() {
     return {
