@@ -50,12 +50,41 @@ includes a one-time temporary password that the employee must change.
 
 ## Run and validate
 
+Open two terminals from the `backend` directory.
+
+Terminal 1 (API):
+
 ```powershell
 npm run start:dev
+```
+
+Terminal 2 (web app):
+
+```powershell
+cd frontend
+npm ci
+Copy-Item .env.example .env.local
+npm run dev
+```
+
+Open `http://localhost:3001`. Configure `FRONTEND_ORIGIN` in the backend
+`.env` to match the browser origin, and set `NEXT_PUBLIC_API_URL` in
+`frontend/.env.local` if the API is not at `http://localhost:3000`.
+
+To validate the backend:
+
+```powershell
 npm run build
 npm run lint
 npm test -- --runInBand
 npm run test:e2e -- --runInBand
+```
+
+To validate the frontend, run these from `backend/frontend`:
+
+```powershell
+npm run lint
+npm run build
 ```
 
 The API stores timestamps in UTC. The access token is a short-lived 15-minute

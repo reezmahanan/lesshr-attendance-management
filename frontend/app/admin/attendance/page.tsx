@@ -76,12 +76,23 @@ export default function AdminAttendancePage() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[700px] text-left">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-500"><tr><th className="px-5 py-3">Date</th><th className="px-5 py-3">Sessions</th><th className="px-5 py-3 text-right">Hours</th></tr></thead>
+              <thead className="bg-slate-50 text-xs uppercase text-slate-500"><tr><th className="px-5 py-3">Date</th><th className="px-5 py-3">Daily sessions</th><th className="px-5 py-3 text-right">Hours</th></tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {report.dailyBreakdown.filter((day) => day.sessions.length > 0).map((day) => (
                   <tr key={day.date}>
                     <td className="px-5 py-4 text-sm">{day.date}</td>
-                    <td className="px-5 py-4 text-sm">{day.sessions.length}</td>
+                    <td className="px-5 py-4">
+                      <div className="space-y-2">
+                        {day.sessions.map((session) => (
+                          <div key={session.id} className="text-sm">
+                            <span>{new Date(session.checkInAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+                            <span className="mx-2 text-slate-400">to</span>
+                            <span>{session.checkOutAt ? new Date(session.checkOutAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "In progress"}</span>
+                            <span className="ml-2 text-xs text-slate-500">({session.hoursWorked} hrs)</span>
+                          </div>
+                        ))}
+                      </div>
+                    </td>
                     <td className="px-5 py-4 text-right text-sm font-semibold">{day.totalHours}</td>
                   </tr>
                 ))}
