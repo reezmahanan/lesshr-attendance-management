@@ -1,0 +1,20 @@
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/lib/auth";
+
+export default function Home() {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (loading) return;
+    if (!user) router.replace("/login");
+    else if (user.mustChangePassword) router.replace("/change-password");
+    else if (user.role === "admin") router.replace("/admin/dashboard");
+    else router.replace("/employee/dashboard");
+  }, [loading, user, router]);
+
+  return <div className="min-h-screen bg-slate-50" />;
+}
